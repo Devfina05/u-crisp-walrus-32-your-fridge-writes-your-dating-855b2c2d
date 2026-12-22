@@ -15,8 +15,11 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check, kept explicit so a future edit cannot silently
+    # push the profile past the 200-character limit.
     assert 1 <= len(LINE) <= 200, len(LINE)
     assert LINE.strip()
+    assert "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
